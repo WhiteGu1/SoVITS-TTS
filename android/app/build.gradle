@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.simpletts'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.simpletts"
+        minSdk 24
+        targetSdk 34
+        versionCode 18
+        versionName "4.1-sovits-tts-npu"
+
+        // 64-bit ARMv8/ARMv9 for Qualcomm QNN HTP NPU (v73..v81) & ONNX Runtime Mobile
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    // NDK 版本供 PyTorch Mobile 使用
+    ndkVersion = "25.1.8937393"
+
+    // 防止模型和已压缩词典被重复压缩
+    androidResources {
+        noCompress 'pt', 'gz', 'onnx', 'bin'
+    }
+
+    packagingOptions {
+        jniLibs {
+            // Extract native .so files to nativeLibraryDir so Hexagon CDSP FastRPC can load libQnnHtpV73/V79Skel.so
+            useLegacyPackaging true
+        }
+        pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+        pickFirst 'lib/arm64-v8a/libc++_shared.so'
+        pickFirst 'lib/x86/libc++_shared.so'
+        pickFirst 'lib/x86_64/libc++_shared.so'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+
+    // ONNX Runtime Mobile + Qualcomm QNN Execution Provider (Hexagon HTP v73..v81 NPU + ARMv9 i8mm INT8)
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android-qnn:1.29.0'
+}

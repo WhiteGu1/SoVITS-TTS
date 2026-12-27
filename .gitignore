@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Gradle & Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+.idea/
+
+# Exported models & temp workspace
+android_models/
+sovits_tts_work/
+*.zip
+*.ckpt
+*.pth
+*.onnx
+*.pt
+*.wav
+*.flac
+!mobile_release/SoVITS-TTS.apk

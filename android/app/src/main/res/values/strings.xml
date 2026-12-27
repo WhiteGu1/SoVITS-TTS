@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SoVITS TTS</string>
+    <string name="engine_name">SoVITS TTS (GPT-SoVITS)</string>
+</resources>

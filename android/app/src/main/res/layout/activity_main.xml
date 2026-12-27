@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F0F0F">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 标题 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SoVITS TTS"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="基于 GPT-SoVITS · 全本地离线 NPU 语音引擎 (中/日/英)"
+            android:textSize="13sp"
+            android:textColor="#888888"
+            android:layout_marginBottom="20dp" />
+
+        <!-- 状态卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1A1A1A"
+            android:padding="14dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="#00FF88" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="状态：初始化中..."
+                android:textColor="#E0E0E0"
+                android:textSize="13sp"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <!-- 模型选择 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="角色模型选择"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginBottom="6dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <Spinner
+                android:id="@+id/spinnerModel"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:background="#1E1E1E"
+                android:padding="8dp" />
+
+            <Button
+                android:id="@+id/btnRefreshModels"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_marginStart="8dp"
+                android:text="刷新"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:backgroundTint="#2E2E2E" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnImportZip"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="2"
+                android:text="📦 导入模型包 (.zip)"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:backgroundTint="#1E7E5A" />
+
+            <Button
+                android:id="@+id/btnDeleteModel"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="删除"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:backgroundTint="#5A2A2A" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etModelPath"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1A1A1A"
+            android:padding="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#555555"
+            android:hint="模型名称或绝对路径 (例如 my_character)"
+            android:inputType="text"
+            android:textSize="13sp"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnLoadModel"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="保存并立即加载模型"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:backgroundTint="#2D5A88"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvModelStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="检查模型状态..."
+            android:textColor="#AAAAAA"
+            android:textSize="12sp"
+            android:padding="12dp"
+            android:background="#1A1A1A"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="20dp" />
+
+        <!-- 语言与语速 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="语言模式"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spinnerLang"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="#1E1E1E"
+            android:padding="8dp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:id="@+id/tvSpeedLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="语速：1.00x"
+            android:textColor="#CCCCCC"
+            android:textSize="13sp"
+            android:layout_marginBottom="4dp" />
+
+        <SeekBar
+            android:id="@+id/seekSpeed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="80"
+            android:progress="30"
+            android:layout_marginBottom="20dp" />
+
+        <!-- 测试文本 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="试听测试"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginBottom="6dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnPresetJp"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="日语示例"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2A2A2A" />
+
+            <Button
+                android:id="@+id/btnPresetZh"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="中文示例"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2A2A2A" />
+
+            <Button
+                android:id="@+id/btnPresetMix"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="混合示例"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2A2A2A" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etTestText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1A1A1A"
+            android:padding="14dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#555555"
+            android:hint="输入任意日语、中文或英文文本"
+            android:minLines="3"
+            android:gravity="top"
+            android:textSize="14sp"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnTest"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="2"
+                android:text="▶ 播放测试"
+                android:textColor="#000000"
+                android:textSize="15sp"
+                android:backgroundTint="#00FF88" />
+
+            <Button
+                android:id="@+id/btnStop"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="■ 停止"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:backgroundTint="#444444" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSystemTtsSettings"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="⚙️ 打开系统文本转语音 (TTS) 设置"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:backgroundTint="#2A2A2A"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="使用说明（零门槛 3 步上手）：\n1. 在电脑端双击「一键启动_SoVITS-TTS导出工具.bat」导出角色模型包 (*_npu.zip)\n2. 将 .zip 传到手机，点击上方「📦 导入模型包 (.zip)」自动解压加载（免电脑连线/免 ADB）\n3. 点击「⚙️ 打开系统文本转语音 (TTS) 设置」，首选引擎选择「SoVITS TTS」即可全离线朗读"
+            android:textColor="#777777"
+            android:textSize="12sp"
+            android:lineSpacingExtra="5dp" />
+
+    </LinearLayout>
+</ScrollView>
